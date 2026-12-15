@@ -8,6 +8,8 @@ const createAppointmentService = async ({ date, time, userId, doctorId }) => {
     time,
   });
 
+  console.log("kahsgjdg")
+
   if (existingAppointment) {
     const error = new Error("Doctor has no avaliable seats");
     error.statusCode = httpStatusCode.BAD_REQUEST;
