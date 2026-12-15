@@ -47,7 +47,7 @@ const Login = () => {
       if (response.success === true) {
         toast.success(response.message);
         if (response.data.role === "admin") {
-          router.push("/admin/dashboard");
+          router.push("/admin/doctor-management");
         } else {
           router.push("/");
         }

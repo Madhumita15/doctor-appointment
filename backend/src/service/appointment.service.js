@@ -8,7 +8,6 @@ const createAppointmentService = async ({ date, time, userId, doctorId }) => {
     time,
   });
 
-  console.log("kahsgjdg")
 
   if (existingAppointment) {
     const error = new Error("Doctor has no avaliable seats");
@@ -41,16 +40,17 @@ const createAppointmentService = async ({ date, time, userId, doctorId }) => {
 
 
 const getMyAppointmentService = async(userId)=>{
+  console.log("userId", userId)
     const appointments = await Appointment.find({
         userId: userId
-    })
+    }).sort({createdAt: -1})
 
     return appointments
 }
 
 
 const getAllAppointmentService = async()=>{
-    const appointments = await Appointment.find()
+    const appointments = await Appointment.find().sort({createdAt: -1})
 
     return appointments
 }

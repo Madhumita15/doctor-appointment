@@ -5,7 +5,7 @@ import { getErrorMessage } from "@/services/helper/global.helper";
 import { InitialStateInterface } from "@/typescript/interface/auth.interface";
 import { LoginType, RegisterType, VerifyEmailType } from "@/typescript/type/auth.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import {setCookie, getCookie} from 'cookies-next'
+import {setCookie, getCookie, deleteCookie} from 'cookies-next'
 
 const user = getCookie("user") ? JSON.parse(getCookie("user") as string) : null
 const role = getCookie("role") as string?? null
@@ -19,14 +19,14 @@ const initialState: InitialStateInterface = {
     register: null,
     logout: null,
     verifyEmail: null,
-    logoutAll: null
+    
   },
   loading: {
     login: false,
     register: false,
     logout: false,
     verifyEmail: false,
-    logoutAll: false
+   
   },
   user: user,
   role: role,
@@ -76,6 +76,22 @@ export const verifyEmail = createAsyncThunk(
 
 
 
+export const logoutthunk = createAsyncThunk(
+  "auth/logout",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axiosInstance.post(
+        `${ENDPOINT.auth.logout}`,
+        
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
+    }
+  },
+);
+
+
 
 
 const authSlice = createSlice({
@@ -101,7 +117,7 @@ const authSlice = createSlice({
         state.loading.verifyEmail = true;
         state.error.verifyEmail = null;
       })
-      .addCase(verifyEmail.fulfilled, (state, ) => {
+      .addCase(verifyEmail.fulfilled, (state) => {
         state.loading.verifyEmail = false;
         state.error.verifyEmail = null;
         
@@ -132,6 +148,24 @@ const authSlice = createSlice({
         state.loading.login = false;
         state.error.login =
           (action.payload as string) || "something went wrong";
+      })
+      .addCase(logoutthunk.pending, (state) => {
+        state.loading.logout = true;
+        state.error.logout = null;
+      })
+      .addCase(logoutthunk.fulfilled, (state) => {
+        state.loading.logout = false;
+        state.error.logout = null;
+        state.role = null
+        state.user = null
+        deleteCookie("role")
+        deleteCookie("user")
+      })
+      .addCase(logoutthunk.rejected, (state, action) => {
+        state.loading.logout = false;
+        state.error.logout =
+          (action.payload as string) || "something went wrong";
+        
       })
       
   },

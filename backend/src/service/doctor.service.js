@@ -29,7 +29,7 @@ const getDoctorByIdService = async(doctorId)=>{
 
 
 const getAllDoctorService = async()=>{
-    const doctors = await Doctor.find()
+    const doctors = await Doctor.find().sort({ createdAt: -1 })
     return doctors
 
 }

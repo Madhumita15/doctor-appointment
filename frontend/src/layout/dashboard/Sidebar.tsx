@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useAppSeletor } from "@/services/helper/redux";
+import { useAppSeletor, useAppDispatch } from "@/services/helper/redux";
 import {
-  LayoutDashboard,
   Stethoscope,
   CalendarDays,
   LogOut,
@@ -12,6 +11,8 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { logoutthunk } from "@/store/slices/auth.slice";
 
 interface SidebarProps {
   open?: boolean;
@@ -22,13 +23,14 @@ const Sidebar = ({ open = false, onClose }: SidebarProps) => {
   const { user, role } = useAppSeletor((state) => state.auth);
   const pathname = usePathname();
   const router = useRouter();
+  const dispatch = useAppDispatch()
 
   const adminMenu = [
-    {
-      path: "/admin/dashboard",
-      name: "Dashboard",
-      icon: LayoutDashboard,
-    },
+    // {
+    //   path: "/admin/dashboard",
+    //   name: "Dashboard",
+    //   icon: LayoutDashboard,
+    // },
     {
       path: "/admin/doctor-management",
       name: "Doctor Management",
@@ -42,11 +44,11 @@ const Sidebar = ({ open = false, onClose }: SidebarProps) => {
   ];
 
   const userMenu = [
-    {
-      path: "/user/dashboard",
-      name: "Dashboard",
-      icon: LayoutDashboard,
-    },
+    // {
+    //   path: "/user/dashboard",
+    //   name: "Dashboard",
+    //   icon: LayoutDashboard,
+    // },
     {
       path: "/user/my-appointment",
       name: "My Appointment",
@@ -57,8 +59,22 @@ const Sidebar = ({ open = false, onClose }: SidebarProps) => {
   const menu = role === "admin" ? adminMenu : userMenu;
 
   const handleLogout = async () => {
-    // Connect your logout API and Redux logout action here.
-    router.push("/login");
+    try{
+      const response =  await dispatch(logoutthunk()).unwrap()
+      console.log("response", response)
+      if(response.success === true){
+         router.push("/login");
+         toast.success(response.message)
+
+      }
+      
+
+    }catch(error){
+      toast.error(error as string)
+      console.log(error)
+
+    }
+   
   };
 
   return (

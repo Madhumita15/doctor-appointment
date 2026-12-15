@@ -16,7 +16,7 @@ router.post(
 
 
 router.get(
-  "/appointments",
+  "/appointments/my",
   authMiddleware.verifyToken,
   authMiddleware.roleCheck("user"),
   asyncHandeler(AppointmentController.getMyAppointment)

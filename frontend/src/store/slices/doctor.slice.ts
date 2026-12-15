@@ -1,5 +1,6 @@
 import { axiosInstance } from "@/lib/axiosInstance";
 import { ENDPOINT } from "@/services/helper/endpoint";
+import { getErrorMessage } from "@/services/helper/global.helper";
 import { DoctorType } from "@/typescript/type/doctor.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
@@ -43,7 +44,7 @@ export const createDoctor = createAsyncThunk(
       );
       return response.data;
     } catch (error) {
-      return rejectWithValue(error);
+      return rejectWithValue(getErrorMessage(error));
     }
   },
 );
@@ -55,7 +56,7 @@ export const getAllDoctors = createAsyncThunk(
       const response = await axiosInstance.get(`${ENDPOINT.doctor.create}`);
       return response.data;
     } catch (error) {
-      return rejectWithValue(error);
+      return rejectWithValue(getErrorMessage(error));
     }
   },
 );
@@ -69,7 +70,7 @@ export const getDoctorById = createAsyncThunk(
       const response = await axiosInstance.get(`${ENDPOINT.doctor.create}/${doctorId}`);
       return response.data;
     } catch (error) {
-      return rejectWithValue(error);
+      return rejectWithValue(getErrorMessage(error));
     }
   },
 );
@@ -87,7 +88,7 @@ const doctorSlice = createSlice({
         state.error.create = null;
         state.loading.create = false;
         console.log("data", action.payload.data);
-        state.data.push(action.payload.data);
+        state.data.unshift(action.payload.data);
       })
       .addCase(createDoctor.rejected, (state, action) => {
         state.loading.create = false;
