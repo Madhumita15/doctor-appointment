@@ -1,4 +1,3 @@
-
 "use client";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -15,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useAppDispatch, useAppSeletor } from "@/services/helper/redux";
 import { useRouter } from "next/navigation";
-import {verifyEmail } from "@/store/slices/auth.slice";
+import { verifyEmail } from "@/store/slices/auth.slice";
 import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 import { VerifyEmailType } from "@/typescript/type/auth.type";
@@ -31,6 +30,7 @@ const VerifyEmail = () => {
   const {
     handleSubmit,
     register,
+    reset,
     formState: { errors },
   } = useForm<VerifyEmailType>({
     resolver: yupResolver(verifyEmailSchema),
@@ -45,11 +45,12 @@ const VerifyEmail = () => {
       const response = await dispatch(verifyEmail({ data })).unwrap();
 
       if (response.success === true) {
-        if (response.data.role === "admin") {
-          router.push("/admin/dashboard");
-        } else {
-          router.push("/");
-        }
+        toast.success(response.message);
+        router.push("/login");
+        reset({
+          email: "",
+          otp: ""
+        });
       }
     } catch (error) {
       toast.error(error as string);
@@ -58,16 +59,13 @@ const VerifyEmail = () => {
 
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-[#100c16] px-4 py-10">
-
       {/* Background Decoration */}
       <div className="fixed top-0 left-0 w-72 h-72 bg-purple-700/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-0 right-0 w-72 h-72 bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Verification Card */}
       <Card className="relative w-full max-w-md border border-purple-500/20 bg-[#17121f] text-gray-200 shadow-2xl shadow-purple-950/20 p-2">
-
         <CardHeader className="space-y-4">
-
           {/* Brand */}
           <div className="flex justify-center">
             <Link href="/" className="text-3xl font-bold text-purple-400">
@@ -91,13 +89,10 @@ const VerifyEmail = () => {
             You are almost there! We have sent a verification code to your email
             address. Enter your email and the OTP below to verify your account.
           </CardDescription>
-
         </CardHeader>
 
         <CardContent>
-
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-
             {/* Input Fields */}
             <div className="flex flex-col gap-5">
               {verifyEmailData.map((input) => (
@@ -108,7 +103,7 @@ const VerifyEmail = () => {
                   name={input.name}
                   placeholder={input.placeholder}
                   type={input.type}
-                  loading={loading.login}
+                  loading={loading.verifyEmail}
                   error={errors[input.name]?.message}
                   required={input.required}
                   Icon={input.icon}
@@ -119,10 +114,10 @@ const VerifyEmail = () => {
             {/* Verify Button */}
             <Button
               type="submit"
-              disabled={loading.login}
+              disabled={loading.verifyEmail}
               className="h-12 w-full cursor-pointer bg-purple-700 text-white font-semibold hover:bg-purple-600 transition-all duration-200"
             >
-              {loading.login ? (
+              {loading.verifyEmail ? (
                 <Spinner />
               ) : (
                 <>
@@ -131,7 +126,6 @@ const VerifyEmail = () => {
                 </>
               )}
             </Button>
-
           </form>
 
           {/* Additional Information */}
@@ -145,7 +139,6 @@ const VerifyEmail = () => {
               </p>
             </div>
           </div>
-
         </CardContent>
 
         {/* Footer */}
@@ -164,7 +157,6 @@ const VerifyEmail = () => {
             Your Health, Our Priority.
           </p>
         </div>
-
       </Card>
     </div>
   );

@@ -1,11 +1,12 @@
-const httpStatusCode = require("../utils/httpStatusCode");
+
 const Doctor = require('../models/doctor.model')
+const httpStatusCode = require('../utils/httpStatusCode')
 
 const createDoctorService = async({name, specialization, fees, availableSlots})=>{
     const createDoctor = new Doctor({
         name,
         specialization,
-        fees,
+        fees: Number(fees),
         availableSlots
     })
 
@@ -14,11 +15,23 @@ const createDoctorService = async({name, specialization, fees, availableSlots})=
 
 }
 
+const getDoctorByIdService = async(doctorId)=>{
 
-const getAllDoctorService = async()=>{
-    const createDoctor = await Doctor.find()
-    return createDoctor
+    const doctor = await Doctor.findById(doctorId)
+    if(!doctor){
+        const error = new Error("Doctor not found")
+        error.statusCode = httpStatusCode.NOT_FOUND
+        throw error
+    }
+    return doctor
 
 }
 
-module.exports = {createDoctorService, getAllDoctorService}
+
+const getAllDoctorService = async()=>{
+    const doctors = await Doctor.find()
+    return doctors
+
+}
+
+module.exports = {createDoctorService, getAllDoctorService, getDoctorByIdService}

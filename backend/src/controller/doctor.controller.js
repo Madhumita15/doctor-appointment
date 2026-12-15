@@ -1,4 +1,4 @@
-const { createDoctorService, getAllDoctorService } = require('../service/doctor.service')
+const { createDoctorService, getAllDoctorService, getDoctorByIdService } = require('../service/doctor.service')
 const httpStatusCode = require('../utils/httpStatusCode')
 
 
@@ -14,13 +14,23 @@ class DoctorController{
         })
     }
 
-
-    async getAllDoctor(req, res){
-        const doctor = await getAllDoctorService()
+    async getDoctorById(req, res){
+        const doctorId = req.params.id
+        const doctor = await getDoctorByIdService(doctorId)
         return res.status(httpStatusCode.OK).json({
             success: true,
-            message: "Doctor created successfully!",
+            message: "Doctor get successfully!",
             data: doctor
+        })
+    }
+
+
+    async getAllDoctor(req, res){
+        const doctors = await getAllDoctorService()
+        return res.status(httpStatusCode.OK).json({
+            success: true,
+            message: "Doctors get successfully!",
+            data: doctors
         })
     }
 

@@ -2,9 +2,9 @@ const joi = require("joi");
 
 class AppointmentValidation {
   static createAppointment = joi.object({
-    userId: joi.string().required().messages({
-      "string.empty": "userId is required",
-      "any.required": "userId is required",
+    doctorId: joi.string().required().messages({
+      "string.empty": "doctorId is required",
+      "any.required": "doctorId is required",
     }),
     date: joi.date().required().messages({
       "date.base": "Please provide a valid date",

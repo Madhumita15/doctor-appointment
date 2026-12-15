@@ -5,8 +5,10 @@ import { getErrorMessage } from "@/services/helper/global.helper";
 import { InitialStateInterface } from "@/typescript/interface/auth.interface";
 import { LoginType, RegisterType, VerifyEmailType } from "@/typescript/type/auth.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {setCookie, getCookie} from 'cookies-next'
 
-
+const user = getCookie("user") ? JSON.parse(getCookie("user") as string) : null
+const role = getCookie("role") as string?? null
 
 
 
@@ -26,8 +28,8 @@ const initialState: InitialStateInterface = {
     verifyEmail: false,
     logoutAll: false
   },
-  user: null,
-  role: null,
+  user: user,
+  role: role,
 };
 
 export const registerThunk = createAsyncThunk(
@@ -117,6 +119,13 @@ const authSlice = createSlice({
         state.loading.login = false;
         state.error.login = null;
         state.user = action.payload.data
+        state.role = action.payload.data.role
+        setCookie("user", action.payload.data, {
+          maxAge: 7 * 24 * 60 * 60
+        })
+        setCookie("role", action.payload.data.role, {
+          maxAge: 7 * 24 * 60 * 60
+        })
       
       })
       .addCase(login.rejected, (state, action) => {

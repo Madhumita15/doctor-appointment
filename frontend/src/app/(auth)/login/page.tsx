@@ -1,4 +1,3 @@
-
 "use client";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -23,7 +22,6 @@ import { LoginType } from "@/typescript/type/auth.type";
 import { loginSchema } from "@/services/validations/auth.validation";
 import { loginInputData } from "@/services/json/auth.input";
 
-
 const Login = () => {
   const { loading } = useAppSeletor((state) => state.auth);
   const dispatch = useAppDispatch();
@@ -32,6 +30,7 @@ const Login = () => {
   const {
     handleSubmit,
     register,
+    reset,
     formState: { errors },
   } = useForm<LoginType>({
     resolver: yupResolver(loginSchema),
@@ -46,13 +45,16 @@ const Login = () => {
       const response = await dispatch(login({ data })).unwrap();
 
       if (response.success === true) {
-        toast.success(response.message)
+        toast.success(response.message);
         if (response.data.role === "admin") {
-
           router.push("/admin/dashboard");
         } else {
           router.push("/");
         }
+        reset({
+          email: "",
+          password: "",
+        });
       }
     } catch (error) {
       toast.error(error as string);
@@ -61,16 +63,13 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#100c16] px-4 py-10">
-
       {/* Background Decoration */}
       <div className="fixed top-0 left-0 w-72 h-72 bg-purple-700/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-0 right-0 w-72 h-72 bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Login Card */}
       <Card className="relative w-full max-w-md border border-purple-500/20 bg-[#17121f] text-gray-200 shadow-2xl shadow-purple-950/20 p-2">
-
         <CardHeader className="space-y-3">
-
           <div className="flex justify-center mb-3">
             <Link href="/" className="text-3xl font-bold text-purple-400">
               MediCare
@@ -87,7 +86,7 @@ const Login = () => {
 
           <CardAction className="mx-auto">
             <p className="text-sm text-gray-400">
-              Don't have an account?{" "}
+              Dont have an account?{" "}
               <Link
                 href="/register"
                 className="font-semibold text-purple-400 hover:text-purple-300 transition-colors"
@@ -96,12 +95,10 @@ const Login = () => {
               </Link>
             </p>
           </CardAction>
-
         </CardHeader>
 
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-
             <div className="flex flex-col gap-5">
               {loginInputData.map((input) => (
                 <DynamicInput<LoginType>
@@ -126,16 +123,12 @@ const Login = () => {
             >
               {loading.login ? <Spinner /> : "Login"}
             </Button>
-
           </form>
         </CardContent>
 
         <div className="px-6 pb-6 text-center">
-          <p className="text-xs text-gray-500">
-            Your Health, Our Priority.
-          </p>
+          <p className="text-xs text-gray-500">Your Health, Our Priority.</p>
         </div>
-
       </Card>
     </div>
   );

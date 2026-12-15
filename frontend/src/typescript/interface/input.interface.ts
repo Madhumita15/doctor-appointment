@@ -6,7 +6,7 @@ export interface DynamicInputInterface<T extends FieldValues>{
   error: string | undefined;
   label: string;
   name:  Path<T>;
-  type: "text" | "email" | "password" | "number" | "textarea";
+  type: "text" | "email" | "password" | "number" | "textarea" | "date" | "time" | "select";
   required: boolean;
   loading: boolean;
   placeholder: string;

@@ -37,10 +37,10 @@ class AuthValidation{
       "string.email": "Invalid email",
       "any.required": "Email is required",
     }),
-    otp: joi.string().min(6).max(6).required().messages({
+    otp: joi.string().min(4).max(4).required().messages({
       "string.empty": "otp is required",
-      "string.min": "otp must be at least 6 digits",
-      "string.max": "otp should not exceed 6 digits",
+      "string.min": "otp must be at least 4 digits",
+      "string.max": "otp should not exceed 4 digits",
       "any.required": "otp is required",
     }),
   });

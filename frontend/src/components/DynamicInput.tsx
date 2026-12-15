@@ -44,7 +44,7 @@ const DynamicInput = <T extends FieldValues>({
       </Label>
 
       {/* Input Fields */}
-      {(type === "text" || type === "email" || isPassword) ? (
+      {(type === "text" || type === "email" || type === "number" || isPassword) ? (
         <div className="relative">
 
           {/* Input Icon */}

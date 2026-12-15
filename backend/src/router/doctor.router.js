@@ -19,4 +19,10 @@ router.get(
   asyncHandeler(doctorController.getAllDoctor),
 );
 
+router.get(
+  "/doctors/:id",
+  authMiddleware.verifyToken,
+  asyncHandeler(doctorController.getDoctorById),
+);
+
 module.exports = router;

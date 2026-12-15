@@ -18,7 +18,7 @@ const registerService = async ({ name, email, password }) => {
     password,
   });
   const user = await newUser.save();
-  // await SendEmail.verifyMail(user);
+  await SendEmail.verifyMail(user);
   return;
 };
 
@@ -31,11 +31,11 @@ const mailVerifyService = async ({ email, otp }) => {
     error.statusCode = httpStatusCode.NOT_FOUND;
     throw error;
   }
-  // if (user.isEmailVerified) {
-  //   const error = new Error("Email already verified");
-  //   error.statusCode = httpStatusCode.BAD_REQUEST;
-  //   throw error;
-  // }
+  if (user.isEmailVerified) {
+    const error = new Error("Email already verified");
+    error.statusCode = httpStatusCode.BAD_REQUEST;
+    throw error;
+  }
 
   const findOtp = await OTP.findOne({
     userId: user._id,
@@ -78,7 +78,7 @@ const loginService = async ({ email, password }) => {
     throw error;
   }
 
-  const isMatch = user.comparePassword(password);
+  const isMatch = await user.comparePassword(password);
   if (!isMatch) {
     const error = new Error("Invalid credentials");
     error.statusCode = httpStatusCode.BAD_REQUEST;

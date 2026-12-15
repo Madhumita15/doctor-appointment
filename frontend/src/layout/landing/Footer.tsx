@@ -84,7 +84,7 @@ const Footer = () => {
         <div className="border-t border-purple-900/40 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
 
           <p className="text-sm text-gray-500 text-center">
-            © {new Date().getFullYear()} MediCare. All rights reserved.
+            ©2026 MediCare. All rights reserved.
           </p>
 
           <p className="text-sm text-purple-400">
