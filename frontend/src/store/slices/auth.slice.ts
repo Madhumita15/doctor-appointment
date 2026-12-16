@@ -8,7 +8,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import {setCookie, getCookie, deleteCookie} from 'cookies-next'
 
 const user = getCookie("user") ? JSON.parse(getCookie("user") as string) : null
-const role = getCookie("role") as string?? null
+const role = getCookie("role") as string ?? null
 
 
 

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -23,7 +22,6 @@ import { RegisterType } from "@/typescript/type/auth.type";
 import { registerSchema } from "@/services/validations/auth.validation";
 import { registerInputData } from "@/services/json/auth.input";
 
-
 const Register = () => {
   const { loading } = useAppSeletor((state) => state.auth);
   const dispatch = useAppDispatch();
@@ -46,51 +44,49 @@ const Register = () => {
   const onSubmit = async (data: RegisterType) => {
     try {
       const response = await dispatch(registerThunk({ data })).unwrap();
-      console.log(response)
+      console.log(response);
 
       if (response.success === true) {
-        toast.success(response.message)
+        toast.success(response.message);
         router.push("/verify-email");
         reset({
-            name: "",
-            email: "",
-            password: ""
-        })
+          name: "",
+          email: "",
+          password: "",
+        });
       }
     } catch (error) {
-      console.log(error)
+      console.log(error);
       toast.error(error as string);
     }
   };
 
   return (
     <div className="relative min-h-screen flex items-center justify-center bg-[#100c16] px-4 py-10">
-
       {/* Background Decoration */}
       <div className="fixed top-0 left-0 w-72 h-72 bg-purple-700/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="fixed bottom-0 right-0 w-72 h-72 bg-purple-500/10 blur-[120px] rounded-full pointer-events-none" />
 
       {/* Register Card */}
       <Card className="relative w-full max-w-md border border-purple-500/20 bg-[#17121f] text-gray-200 shadow-2xl shadow-purple-950/20 p-2">
-
         <CardHeader className="space-y-3">
-
-          {/* Brand */}
-          <div className="flex justify-center mb-3">
+          <div className="flex justify-center">
             <Link href="/" className="text-3xl font-bold text-purple-400">
               MediCare
             </Link>
           </div>
 
-          <CardTitle className="text-2xl font-bold text-center text-white">
-            Create Your Account
-          </CardTitle>
+          <div className="text-center space-y-2">
+            <CardTitle className="text-2xl font-bold text-white">
+              Create Your Account
+            </CardTitle>
 
-          <CardDescription className="text-center text-gray-400">
-            Register with MediCare and take the first step towards better healthcare.
-          </CardDescription>
+            <CardDescription className="text-sm text-gray-400">
+              Join MediCare and manage your healthcare journey with ease.
+            </CardDescription>
+          </div>
 
-          <CardAction className="mx-auto">
+          <div className="text-center">
             <p className="text-sm text-gray-400">
               Already have an account?{" "}
               <Link
@@ -100,13 +96,11 @@ const Register = () => {
                 Login
               </Link>
             </p>
-          </CardAction>
-
+          </div>
         </CardHeader>
 
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-
             <div className="flex flex-col gap-5">
               {registerInputData.map((input) => (
                 <DynamicInput<RegisterType>
@@ -131,16 +125,12 @@ const Register = () => {
             >
               {loading.register ? <Spinner /> : "Create Account"}
             </Button>
-
           </form>
         </CardContent>
 
         <div className="px-6 pb-6 text-center">
-          <p className="text-xs text-gray-500">
-            Your Health, Our Priority.
-          </p>
+          <p className="text-xs text-gray-500">Your Health, Our Priority.</p>
         </div>
-
       </Card>
     </div>
   );

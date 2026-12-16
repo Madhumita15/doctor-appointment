@@ -28,4 +28,13 @@ router.get(
   authMiddleware.roleCheck("admin"),
   asyncHandeler(AppointmentController.getAllAppointment)
 );
+
+
+router.patch(
+  "/appointments/:id",
+  authMiddleware.verifyToken,
+  authMiddleware.roleCheck("user"),
+  validation(appointmentValidation.updateAppointmentStatus),
+  asyncHandeler(AppointmentController.changeAppointment)
+);
 module.exports = router;

@@ -2,8 +2,8 @@
 "use client";
 
 import { useAppDispatch, useAppSeletor } from "@/services/helper/redux";
-import { getMyDoctorAppointments } from "@/store/slices/appointment.slice";
-import React, { useEffect } from "react";
+import { getMyDoctorAppointments, updateMyAppointmentStatus } from "@/store/slices/appointment.slice";
+import { useEffect } from "react";
 import { format } from "date-fns";
 
 import {
@@ -27,6 +27,7 @@ import {
   XCircle,
   CheckCircle2,
 } from "lucide-react";
+import { toast } from "sonner";
 
 const MyAppointment = () => {
   const { loading, myappointMentDate, error } = useAppSeletor(
@@ -54,6 +55,24 @@ const MyAppointment = () => {
 
     return format(date, "hh:mm a");
   };
+
+
+
+  const handleAppointmentStatus = async({appointmentId, status}: {appointmentId: string, status: "booked" | "cancelled"})=>{
+    try {
+     const response =  await dispatch(updateMyAppointmentStatus({appointmentId, status}))
+     console.log("response", response)
+     if(response.payload.success === true){
+      toast.success(response.payload.message)
+     }
+
+      
+    } catch (error) {
+      console.log(error)
+      
+    }
+
+  }
 
   return (
     <div className="min-h-screen space-y-7 bg-[#09090f] p-4 text-gray-100 md:p-7">
@@ -139,7 +158,7 @@ const MyAppointment = () => {
             </h3>
 
             <p className="mt-1 text-sm text-gray-400">
-              You haven't booked any doctor appointments yet.
+              You havent booked any doctor appointments yet.
             </p>
           </div>
         </div>
@@ -173,11 +192,11 @@ const MyAppointment = () => {
                   </TableHead>
 
                   <TableHead className="font-semibold text-purple-300">
-                    Appointment ID
+                    Doctor Name
                   </TableHead>
 
                   <TableHead className="font-semibold text-purple-300">
-                    Doctor ID
+                    Doctor Specialization
                   </TableHead>
 
                   <TableHead className="font-semibold text-purple-300">
@@ -209,11 +228,11 @@ const MyAppointment = () => {
                     </TableCell>
 
                     <TableCell className="font-mono text-xs text-gray-400">
-                      {appointment._id}
+                      {appointment.doctorId.name}
                     </TableCell>
 
                     <TableCell className="font-mono text-xs text-gray-400">
-                      {appointment.doctorId}
+                      {appointment.doctorId.specialization}
                     </TableCell>
 
                     <TableCell className="whitespace-nowrap font-medium text-gray-200">
@@ -248,7 +267,8 @@ const MyAppointment = () => {
                         <Button
                           size="sm"
                           disabled={appointment.status === "booked"}
-                          className="h-8 border border-purple-500/20 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 hover:text-purple-300 disabled:opacity-40"
+                          onClick={()=> handleAppointmentStatus({appointmentId: appointment._id, status: "booked"})}
+                          className="cursor-pointer h-8 border border-purple-500/20 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 hover:text-purple-300 disabled:opacity-40"
                         >
                           <CheckCircle2 className="mr-1 h-3.5 w-3.5" />
                           Booked
@@ -257,8 +277,9 @@ const MyAppointment = () => {
                         <Button
                           size="sm"
                           variant="outline"
+                          onClick={()=> handleAppointmentStatus({appointmentId: appointment._id, status: "cancelled"})}
                           disabled={appointment.status === "cancelled"}
-                          className="h-8 border-red-500/20 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 disabled:opacity-40"
+                          className="h-8 cursor-pointer border-red-500/20 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 disabled:opacity-40"
                         >
                           <XCircle className="mr-1 h-3.5 w-3.5" />
                           Cancelled

@@ -70,21 +70,24 @@ const Login = () => {
       {/* Login Card */}
       <Card className="relative w-full max-w-md border border-purple-500/20 bg-[#17121f] text-gray-200 shadow-2xl shadow-purple-950/20 p-2">
         <CardHeader className="space-y-3">
-          <div className="flex justify-center mb-3">
+          <div className="flex justify-center">
             <Link href="/" className="text-3xl font-bold text-purple-400">
               MediCare
             </Link>
           </div>
 
-          <CardTitle className="text-2xl font-bold text-center text-white">
-            Welcome Back!
-          </CardTitle>
+          <div className="text-center space-y-2">
+            <CardTitle className="text-2xl font-bold text-white">
+              Welcome Back!
+            </CardTitle>
 
-          <CardDescription className="text-center text-gray-400">
-            Login to your account to manage your doctor appointments.
-          </CardDescription>
+            <CardDescription className="text-sm text-gray-400">
+              Sign in to manage your appointments and take control of your
+              health.
+            </CardDescription>
+          </div>
 
-          <CardAction className="mx-auto">
+          <div className="text-center">
             <p className="text-sm text-gray-400">
               Dont have an account?{" "}
               <Link
@@ -94,7 +97,7 @@ const Login = () => {
                 Sign Up
               </Link>
             </p>
-          </CardAction>
+          </div>
         </CardHeader>
 
         <CardContent>

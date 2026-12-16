@@ -1,8 +1,10 @@
 "use client";
 
-import Navbar from "@/layout/dashboard/Navbar";
-import Sidebar from "@/layout/dashboard/Sidebar";
+
+import dynamic from "next/dynamic";
 import { ReactNode, useState } from "react";
+const Sidebar = dynamic(()=> import("@/layout/dashboard/Sidebar"), {ssr: false})
+const Navbar = dynamic(()=> import("@/layout/dashboard/Navbar"), {ssr: false})
 
 interface DashboardLayoutProps {
   children: ReactNode;

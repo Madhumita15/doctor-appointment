@@ -1,4 +1,4 @@
-const {createAppointmentService, getAllAppointmentService, getMyAppointmentService} = require('../service/appointment.service')
+const {createAppointmentService, getAllAppointmentService, getMyAppointmentService, changeAppointmentStatusService} = require('../service/appointment.service')
 const httpStatusCode = require('../utils/httpStatusCode')
 
 class AppointmentController{
@@ -33,6 +33,20 @@ class AppointmentController{
             message: "My Appointment get successfully!",
             success: true,
             data: appointments
+        })
+
+    }
+
+
+    async changeAppointment(req, res){
+        const userId = req.user._id
+        const {status} = req.body
+        const appointmentId = req.params.id
+        const appointment = await changeAppointmentStatusService({userId, status, appointmentId})
+        return res.status(httpStatusCode.OK).json({
+            message: "Appointment status updated successfully!",
+            success: true,
+            data: appointment
         })
 
     }

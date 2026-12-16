@@ -161,13 +161,13 @@ const AllAppointment = () => {
                     Sl. No.
                   </TableHead>
                   <TableHead className="font-semibold text-purple-300">
-                    Appointment ID
+                     Patient Name
                   </TableHead>
                   <TableHead className="font-semibold text-purple-300">
-                    Patient ID
+                   Doctor Specialization
                   </TableHead>
                   <TableHead className="font-semibold text-purple-300">
-                    Doctor ID
+                    Doctor Name
                   </TableHead>
                   <TableHead className="font-semibold text-purple-300">
                     Date
@@ -192,15 +192,15 @@ const AllAppointment = () => {
                     </TableCell>
 
                     <TableCell className="font-mono text-xs text-gray-400">
-                      {appointment._id}
+                      {appointment.userId.name}
                     </TableCell>
 
                     <TableCell className="font-mono text-xs text-gray-400">
-                      {appointment.userId}
+                      {appointment.doctorId.specialization}
                     </TableCell>
 
                     <TableCell className="font-mono text-xs text-gray-400">
-                      {appointment.doctorId}
+                      {appointment.doctorId.name}
                     </TableCell>
 
                     <TableCell className="whitespace-nowrap font-medium text-gray-200">
